@@ -3,77 +3,71 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>CARLA | Otonom Sürüş Test Paneli</title>
+  <title>Otonom Sürüş Test Paneli</title>
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
   <header class="topbar">
-    <div class="brand"><div class="brand-mark">C<span>.</span></div><div><h1>CARLA Otonom Sürüş Test Paneli</h1><p>NGSIM tahmin modelleri ve canlı simülatör kontrolü</p></div></div>
-    <div class="top-status"><span id="connection" class="status"><i></i> Bağlantı hazırlanıyor</span><span id="clock" class="clock">00:00.0</span></div>
+    <div class="brand"><h1>Otonom Sürüş Test Paneli</h1></div>
+    <div class="top-status"><span id="connection" class="status offline"><i></i> Bağlantı hazırlanıyor</span><span id="clock" class="clock">00:00.0</span></div>
   </header>
 
   <main>
-    <section class="overview" aria-label="Veri kapsamı">
-      <div><span>Temiz ölçüm</span><strong id="dataRows">—</strong></div>
-      <div><span>Araç yörüngesi</span><strong id="dataTracks">—</strong></div>
-      <div><span>Veri bölgesi</span><strong id="dataLocations">—</strong></div>
-      <div><span>Ölçüm sıklığı</span><strong id="overviewFrequency">10 <small>Hz</small></strong></div>
-    </section>
-
     <div id="error" class="message error" hidden role="alert"></div>
-    <div id="message" class="message" role="status">Panel hazırlanıyor…</div>
 
     <div class="layout">
       <aside class="card controls">
-        <div class="card-heading"><h2>Test ayarları</h2><span class="tiny-label">Girdi</span></div>
+        <div class="card-heading"><h2>Test ayarları</h2></div>
         <div id="carlaSettings" class="settings-group">
-          <p id="modeNote" class="help">CARLA 0.9.16 sunucusuna bağlanın.</p>
-          <div class="connection-inputs"><div><label for="host">Sunucu</label><input id="host" data-config="host" value="127.0.0.1"></div><div><label for="port">Port</label><input id="port" type="number" data-config="port" value="2000" min="1" max="65535"></div></div>
-          <button class="secondary full" data-action="launch">CARLA sunucusunu başlat</button>
-          <div class="button-pair"><button class="primary" data-action="connect">Bağlan</button><button class="secondary" data-action="disconnect">Ayır</button></div>
-          <div class="button-pair run-controls"><button class="primary" data-action="start"><span id="startText">Başlat</span></button><button class="secondary" data-action="pause">Duraklat</button></div>
-          <div class="button-pair"><button class="stop-button" data-action="stop">Durdur</button><button class="secondary" data-action="reset">Sıfırla</button></div>
+          <button class="secondary full" data-action="launch" disabled>Sunucuyu başlat</button>
+          <div class="button-pair"><button class="primary" data-action="connect" disabled>Bağlan</button><button class="secondary" data-action="disconnect" disabled>Ayır</button></div>
+          <details class="connection-options">
+            <summary>Bağlantı ayarları</summary>
+          <div class="connection-inputs"><div><label for="host">Sunucu</label><input id="host" data-config="host" value="127.0.0.1" disabled></div><div><label for="port">Port</label><input id="port" type="number" data-config="port" value="2000" min="1" max="65535" disabled></div></div>
+          </details>
+          <div class="button-pair run-controls"><button class="primary" data-action="start" disabled><span id="startText">Başlat</span></button><button class="secondary" data-action="pause" disabled>Duraklat</button></div>
+          <div class="button-pair"><button class="stop-button" data-action="stop" disabled>Durdur</button><button class="secondary" data-action="reset" disabled>Sıfırla</button></div>
+          <p id="message" class="message control-feedback" role="status" hidden></p>
         </div>
         <div class="card-divider"></div>
 
         <div id="sceneSettings" class="settings-group">
           <label for="scenario">Sürüş ortamı</label>
-          <select id="scenario" data-config="scenario"><option value="highway">Otoyol</option><option value="urban">Şehir içi kavşak</option></select>
+          <select id="scenario" data-config="scenario" disabled><option value="highway">Otoyol</option><option value="urban">Şehir içi kavşak</option></select>
 
           <label for="weather">Hava koşulu</label>
-          <select id="weather" data-config="weather"><option value="clear">Açık</option><option value="rain">Yağmur</option><option value="fog">Sis</option><option value="night">Gece</option></select>
+          <select id="weather" data-config="weather" disabled><option value="clear">Açık</option><option value="rain">Yağmur</option><option value="fog">Sis</option><option value="night">Gece</option></select>
 
           <div class="range-label"><label for="density">Trafik yoğunluğu</label><output id="densityValue">6 araç</output></div>
-          <input id="density" data-config="density" type="range" min="0" max="24" step="1" value="6">
+          <input id="density" data-config="density" type="range" min="0" max="24" step="1" value="6" disabled>
           <div class="range-label"><label for="targetSpeed">Hedef hız</label><output id="speedValue">40 km/saat</output></div>
-          <input id="targetSpeed" data-config="target_speed_kmh" type="range" min="10" max="90" step="5" value="40">
+          <input id="targetSpeed" data-config="target_speed_kmh" type="range" min="10" max="90" step="5" value="40" disabled>
 
           <label for="signal">Trafik ışığı</label>
-          <select id="signal" data-config="signal"><option value="auto">Otomatik döngü</option><option value="red">Kırmızı</option><option value="green">Yeşil</option></select>
+          <select id="signal" data-config="signal" disabled><option value="auto">Otomatik döngü</option><option value="red">Kırmızı</option><option value="green">Yeşil</option></select>
           <label for="egoRoute">Ego kavşak rotası</label>
-          <select id="egoRoute" data-config="ego_route"><option value="straight">Düz ilerle</option><option value="left">Sola dön</option><option value="right">Sağa dön</option></select>
-          <label for="cameraView">CARLA kamera açısı</label>
-          <select id="cameraView" data-config="camera_view"><option value="chase">Aracı arkadan takip et</option><option value="hood">Kaput görüşü</option><option value="overhead">Üstten takip et</option></select>
+          <select id="egoRoute" data-config="ego_route" disabled><option value="straight">Düz ilerle</option><option value="left">Sola dön</option><option value="right">Sağa dön</option></select>
+          <label for="cameraView">Kamera açısı</label>
+          <select id="cameraView" data-config="camera_view" disabled><option value="chase">Aracı arkadan takip et</option><option value="hood">Kaput görüşü</option><option value="overhead">Üstten takip et</option></select>
           <p class="help">Trafik yoğunluğu yeni senaryo kurulurken uygulanır.</p>
         </div>
 
         <div class="card-divider"></div>
         <label>Örnekleme sıklığı</label>
-        <div class="segmented" role="group" aria-label="Örnekleme sıklığı"><button data-frequency="10" class="selected">10 Hz</button><button data-frequency="5">5 Hz</button><button data-frequency="2">2 Hz</button></div>
+        <div class="segmented" role="group" aria-label="Örnekleme sıklığı"><button data-frequency="10" class="selected" disabled>10 Hz</button><button data-frequency="5" disabled>5 Hz</button><button data-frequency="2" disabled>2 Hz</button></div>
         <label for="algorithm">Sınıflandırıcı</label>
-        <select id="algorithm" data-config="algorithm"><option value="best">En iyi doğrulama modeli</option><option value="knn">KNN</option><option value="tree">Karar ağacı</option></select>
+        <select id="algorithm" data-config="algorithm" disabled><option value="best">En iyi doğrulama modeli</option><option value="knn">KNN</option><option value="tree">Karar ağacı</option></select>
         <div id="maneuverControls" class="settings-group">
           <div class="card-divider"></div>
           <label>Hedef araç manevrası</label>
-          <div class="button-pair"><button class="secondary" data-action="left">← Sol</button><button class="secondary" data-action="right">Sağ →</button></div>
-          <button class="warning full" data-action="brake">Fren / devam</button>
+          <div class="button-pair"><button class="secondary" data-action="left" disabled>← Sol</button><button class="secondary" data-action="right" disabled>Sağ →</button></div>
+          <button class="warning full" data-action="brake" disabled>Fren / devam</button>
         </div>
       </aside>
 
       <section class="middle">
         <div class="card telemetry-card">
-          <div class="card-heading"><div><h2>Canlı sürüş ölçümleri</h2><p id="sceneSource">CARLA</p></div><span id="runningBadge" class="small-status">Hazır</span></div>
-          <div class="carla-notice"><div class="view-icon" aria-hidden="true">↗</div><div><strong>CARLA simülatör penceresi</strong><p>Sürüşü doğrudan CARLA'da izleyin.</p><small>Görüş açısı: <span id="cameraLabel">Arkadan takip</span></small></div></div>
+          <div class="card-heading"><div><h2>Canlı sürüş ölçümleri</h2><p id="sceneSource" hidden></p></div><span id="runningBadge" class="small-status" data-state="busy">Hazırlanıyor</span></div>
           <div class="telemetry" aria-label="Anlık ölçümler">
             <div class="ego-telemetry"><span>Ego hızı</span><strong id="egoSpeed">—</strong><small id="egoLaneText">km/saat</small><div class="speed-meter" aria-hidden="true"><span id="speedFill"></span></div></div>
             <div><span>Hedef hızı</span><strong id="trackedSpeed">—</strong><small id="targetLaneText">km/saat</small></div>
@@ -90,7 +84,7 @@
 
       <aside class="right-column">
         <section class="card decision-card">
-          <div class="card-heading"><h2>Karar mekanizması</h2><span class="tiny-label">Çıkış</span></div>
+          <div class="card-heading"><h2>Karar mekanizması</h2></div>
           <div id="decisionAction" class="decision-action">HAZIR</div>
           <p id="decisionReason" class="decision-reason">Senaryo başlatılmayı bekliyor.</p>
           <div class="decision-speed"><span>Önerilen hedef hız</span><strong id="decisionSpeed">— <small>km/saat</small></strong></div>
@@ -112,7 +106,6 @@
       </aside>
     </div>
   </main>
-  <footer>Akademik simülasyon ve tahmin test ortamı · Gerçek araç kontrolü için tasarlanmamıştır.</footer>
   <script src="/app.js"></script>
 </body>
 </html>

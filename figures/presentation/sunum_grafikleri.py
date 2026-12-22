@@ -1,6 +1,7 @@
 """Produce the additional presentation charts from saved NGSIM data and fitted models."""
 
 from pathlib import Path
+import csv
 import json
 import sys
 
@@ -35,6 +36,26 @@ plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 12, "axes.titles
 def save(fig, name):
     fig.savefig(OUTPUT / name, dpi=170, bbox_inches="tight", facecolor="white")
     plt.close(fig)
+
+
+def regions_plot():
+    """Raw record counts directly from the full-data cleaning report."""
+    with (RESULTS / "data_summary.csv").open(encoding="utf-8-sig", newline="") as file:
+        rows = list(csv.DictReader(file))
+    labels = [row["location"].upper() for row in rows]
+    counts = np.array([int(row["raw_rows"]) for row in rows])
+    colors = [BLUE if row["road_type"] == "highway" else TEAL for row in rows]
+    fig, ax = plt.subplots(figsize=(8.2, 4.8), constrained_layout=True)
+    bars = ax.bar(labels, counts / 1e6, color=colors, width=.62)
+    ax.set(title="Dört bölgede ham kayıt sayısı", ylabel="Ham ölçüm (milyon)")
+    ax.set_ylim(0, max(counts / 1e6) * 1.24)
+    ax.bar_label(bars, [f"{count:,}".replace(",", ".") for count in counts],
+                 padding=5, fontsize=12)
+    from matplotlib.patches import Patch
+    ax.legend(handles=[Patch(color=BLUE, label="Otoyol"), Patch(color=TEAL, label="Şehir içi")],
+              loc="upper right", fontsize=10)
+    ax.grid(axis="x", visible=False)
+    save(fig, "ham_kayit_4_bolge.png")
 
 
 def sample_plots():
@@ -189,9 +210,10 @@ def speed_plot():
 
 
 if __name__ == "__main__":
+    regions_plot()
     sample_plots()
     split_plot()
     knn_plot()
     tree_plot()
     speed_plot()
-    print(f"Saved 6 charts in {OUTPUT}")
+    print(f"Saved 7 charts in {OUTPUT}")

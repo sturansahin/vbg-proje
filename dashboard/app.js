@@ -5,7 +5,9 @@ const number = new Intl.NumberFormat("tr-TR", { maximumFractionDigits: 2 });
 let metadata = null;
 let current = null;
 let busy = false;
-let online = true;
+let online = false;
+let lastMessage = null;
+let feedbackUntil = 0;
 const algorithmNames = { knn:"KNN", tree:"Karar ağacı", linear:"Doğrusal regresyon", best:"En iyi model" };
 const signalNames = { Red:"Kırmızı", Yellow:"Sarı", Green:"Yeşil", None:"Yok", Unknown:"Bilinmiyor" };
 
@@ -21,7 +23,20 @@ async function api(path, payload) {
   return data;
 }
 
-function showError(message) { $("error").hidden=!message; if(message) text("error",message); }
+function showError(message) {
+  $("error").hidden=!message;
+  if(message) { text("error",message); $("message").hidden=true; }
+}
+
+function showFeedback(state) {
+  const message = state.message || "";
+  if (lastMessage !== null && message !== lastMessage) feedbackUntil = Date.now() + 5000;
+  lastMessage = message;
+  const notice = $("message");
+  if (notice.textContent !== message) notice.textContent = message;
+  notice.hidden = !message || Boolean(state.error) || (!state.busy && Date.now() >= feedbackUntil);
+  showError(state.error);
+}
 
 async function changeConfig(key, value) {
   if (busy || !online || current?.busy) return;
@@ -60,7 +75,6 @@ function syncConfig(config) {
   });
   document.querySelectorAll("[data-frequency]").forEach(btn=>{const chosen=Number(btn.dataset.frequency)===config.frequency;btn.classList.toggle("selected",chosen);btn.setAttribute("aria-pressed",String(chosen));});
   text("densityValue",`${config.density} araç`);text("speedValue",`${config.target_speed_kmh} km/saat`);
-  text("overviewFrequency",`${config.frequency} Hz`);
 }
 
 function renderPredictions(predictions, telemetry) {
@@ -122,13 +136,14 @@ function render(state) {
   connection.classList.toggle("offline",!state.connected);
   const seconds=state.time_s||0;
   text("clock",`${String(Math.floor(seconds/60)).padStart(2,"0")}:${(seconds%60).toFixed(1).padStart(4,"0")}`);
-  text("message",state.message||"");
-  showError(state.error);
+  showFeedback(state);
   const telemetry=state.telemetry;
-  text("sceneSource",`${state.source}${telemetry.location&&telemetry.location!=="CARLA"?` · ${telemetry.location}`:""}`);
+  const location = telemetry.location && telemetry.location !== "CARLA" ? telemetry.location : "";
+  text("sceneSource",location);
+  $("sceneSource").hidden = !location;
   text("runningBadge",state.busy?"İşleniyor":state.running?"Çalışıyor":state.scene_ready?"Duraklatıldı":state.connected?"Hazır":"Bağlantı bekleniyor");
+  $("runningBadge").dataset.state=state.busy?"busy":state.running?"running":state.scene_ready?"paused":state.connected?"ready":"offline";
   text("startText",state.scene_ready&&!state.running?"Devam et":"Başlat");
-  text("modeNote",state.connected?"CARLA sunucusuna bağlı.":"CARLA 0.9.16 sunucusuna bağlanın.");
   const disabled={
     launch:state.connected,connect:state.connected,disconnect:!state.connected,
     start:!state.connected||state.running,pause:!state.running,
@@ -141,15 +156,12 @@ function render(state) {
   document.querySelectorAll("[data-config], [data-frequency]").forEach(el=>{
     el.disabled=state.busy||((el.id==="host"||el.id==="port")&&state.connected)||((el.id==="signal"||el.id==="egoRoute")&&state.config.scenario!=="urban");
   });
-  const cameraNames={chase:"Arkadan takip",hood:"Kaput görüşü",overhead:"Üstten takip"};
-  text("cameraLabel",cameraNames[state.config.camera_view]||"Arkadan takip");
   text("egoSpeed",fmt(telemetry.ego_speed_kmh));text("trackedSpeed",fmt(telemetry.target_speed_kmh));text("gap",fmt(telemetry.gap_m));
   $("speedFill").style.width=`${Math.min(100,Math.max(0,(telemetry.ego_speed_kmh||0)/90*100))}%`;
   text("egoLaneText",telemetry.ego_lane==null?"km/saat":`km/saat · Şerit ${telemetry.ego_lane}`);
   text("targetLaneText",telemetry.target_lane==null?"km/saat":`km/saat · Şerit ${telemetry.target_lane}`);
   text("signalState",signalNames[telemetry.signal]||telemetry.signal||"—");
-  const colors={Red:"#f47e79",Yellow:"#f1ae63",Green:"#5dd6c5"};
-  $("signalState").style.color=colors[telemetry.signal]||"var(--text)";
+  $("signalState").dataset.signal=telemetry.signal||"None";
   const actuators=telemetry.actuators;
   text("throttle",actuators?`%${fmt(actuators.throttle*100,0)}`:"—");
   text("brake",actuators?`%${fmt(actuators.brake*100,0)}`:"—");
@@ -169,9 +181,6 @@ function connectionLost(){
 
 async function loadMeta(){
   metadata=await api("/api/meta");
-  text("dataRows",number.format(metadata.data.clean_rows));
-  text("dataTracks",number.format(metadata.data.tracks));
-  text("dataLocations",metadata.data.locations.length);
   renderMetrics();
 }
 
