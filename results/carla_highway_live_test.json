@@ -1,0 +1,107 @@
+{
+  "map": "Town04_Opt",
+  "target_id": 250,
+  "command": "left",
+  "initial_lane": -3,
+  "new_lane": -2,
+  "live_prediction_10hz": {
+    "task": "lane",
+    "algorithm": "knn",
+    "frequency": 10,
+    "label": "Şeridi koru",
+    "class_id": 0,
+    "confidence": 1.0,
+    "probabilities": [
+      {
+        "id": 0,
+        "label": "Şeridi koru",
+        "probability": 1.0
+      },
+      {
+        "id": 1,
+        "label": "Sola şerit değiştir",
+        "probability": 0.0
+      },
+      {
+        "id": 2,
+        "label": "Sağa şerit değiştir",
+        "probability": 0.0
+      }
+    ]
+  },
+  "live_prediction_2hz": {
+    "task": "lane",
+    "algorithm": "knn",
+    "frequency": 2,
+    "label": "Sola şerit değiştir",
+    "class_id": 1,
+    "confidence": 0.71645,
+    "probabilities": [
+      {
+        "id": 0,
+        "label": "Şeridi koru",
+        "probability": 0.28355
+      },
+      {
+        "id": 1,
+        "label": "Sola şerit değiştir",
+        "probability": 0.71645
+      },
+      {
+        "id": 2,
+        "label": "Sağa şerit değiştir",
+        "probability": 0.0
+      }
+    ]
+  },
+  "telemetry": {
+    "ego_speed_kmh": 37.58,
+    "target_speed_kmh": 32.0,
+    "gap_m": 18.16,
+    "signal": "None",
+    "history": 31,
+    "actual_label": null,
+    "location": "Town04_Opt",
+    "ego_lane": -4,
+    "target_lane": -2,
+    "actuators": {
+      "throttle": 0.7751897573471069,
+      "brake": 0.0,
+      "steer": -0.007976005785167217
+    }
+  },
+  "decision": {
+    "action": "ROTA TAKİBİ",
+    "reason": "Trafik sinyali, takip mesafesi ve tahmin kuralları normal.",
+    "target_speed_mps": 11.111,
+    "target_speed_kmh": 40.0,
+    "rules": [
+      {
+        "name": "Trafik sinyali",
+        "active": false,
+        "detail": "Aktif sinyal yok"
+      },
+      {
+        "name": "Takip mesafesi",
+        "active": false,
+        "detail": "18.2 m / hedef 17.7 m"
+      },
+      {
+        "name": "Şerit değiştirme riski",
+        "active": false,
+        "detail": "Ego şeridine doğru tahmin: %0.0"
+      },
+      {
+        "name": "Durma tahmini",
+        "active": false,
+        "detail": "Durma olasılığı: %6.1"
+      },
+      {
+        "name": "Hava koşulu",
+        "active": false,
+        "detail": "Test hız katsayısı: 1.00"
+      }
+    ]
+  },
+  "camera_jpeg_verified": true
+}

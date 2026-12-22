@@ -1,0 +1,42 @@
+{
+  "model_combinations": 12,
+  "real_replay_scenarios": 7,
+  "interactive_lane_change": true,
+  "red_green_policy_test": true,
+  "camera_encoding_test": true,
+  "carla": {
+    "client": "0.9.16 imported",
+    "server_connected": true,
+    "version": "0.9.16",
+    "maps_verified": [
+      "Town03_Opt",
+      "Town04_Opt"
+    ],
+    "live_camera_verified": true,
+    "red_signal_speed_kmh": 0.0,
+    "green_signal_speed_kmh": 8.75,
+    "weather_rain_verified": true,
+    "target_lane_before": -3,
+    "target_lane_after": -2,
+    "frequency_switch_verified": true
+  },
+  "panel_lifecycle": {
+    "pause_connected": true,
+    "pause_time_frozen": true,
+    "resume": true,
+    "stop_connected": true,
+    "stop_scene_cleanup": true,
+    "restart": true,
+    "native_spectator_follow": true,
+    "native_overhead_view": true,
+    "map": "Carla/Maps/Town04_Opt",
+    "panel_http_alive": true
+  },
+  "panel_connection_recovery": {
+    "stale_carla_rpc_port_detected": true,
+    "local_unresponsive_process_restarted": true,
+    "automatic_rpc_connection_verified": true,
+    "duplicate_panel_bind_rejected": true,
+    "lifecycle_retested": true
+  }
+}

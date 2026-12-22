@@ -1,0 +1,86 @@
+[
+  {
+    "task": "lane",
+    "representation": "Tüm özellikler",
+    "test_macro_f1": 0.5984327177178789
+  },
+  {
+    "task": "lane",
+    "representation": "Seçilen 10",
+    "test_macro_f1": 0.5965972509455649,
+    "selected_features": [
+      "speed_last_mps",
+      "speed_change_mps",
+      "acceleration_mean_mps2",
+      "acceleration_max_mps2",
+      "forward_displacement_m",
+      "right_displacement_m",
+      "lateral_range_m",
+      "path_length_m",
+      "heading_change_right_deg",
+      "lateral_velocity_mps"
+    ]
+  },
+  {
+    "task": "lane",
+    "representation": "PCA 8",
+    "test_macro_f1": 0.5856880255763988,
+    "explained_variance": 0.808308482170105
+  },
+  {
+    "task": "turn",
+    "representation": "Tüm özellikler",
+    "test_macro_f1": 0.5879012603306545
+  },
+  {
+    "task": "turn",
+    "representation": "Seçilen 10",
+    "test_macro_f1": 0.5972551673110501,
+    "selected_features": [
+      "speed_last_mps",
+      "speed_mean_mps",
+      "speed_change_mps",
+      "acceleration_mean_mps2",
+      "acceleration_min_mps2",
+      "acceleration_max_mps2",
+      "forward_displacement_m",
+      "lateral_range_m",
+      "path_length_m",
+      "leader_present_fraction"
+    ]
+  },
+  {
+    "task": "turn",
+    "representation": "PCA 8",
+    "test_macro_f1": 0.5570862159647206,
+    "explained_variance": 0.8368165493011475
+  },
+  {
+    "task": "stop",
+    "representation": "Tüm özellikler",
+    "test_macro_f1": 0.8799562733962898
+  },
+  {
+    "task": "stop",
+    "representation": "Seçilen 10",
+    "test_macro_f1": 0.880681456151902,
+    "selected_features": [
+      "speed_last_mps",
+      "speed_mean_mps",
+      "speed_change_mps",
+      "acceleration_last_mps2",
+      "acceleration_mean_mps2",
+      "acceleration_max_mps2",
+      "forward_displacement_m",
+      "lateral_range_m",
+      "path_length_m",
+      "leader_gap_last_m"
+    ]
+  },
+  {
+    "task": "stop",
+    "representation": "PCA 8",
+    "test_macro_f1": 0.8798044984441287,
+    "explained_variance": 0.8037105798721313
+  }
+]

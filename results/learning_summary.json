@@ -1,0 +1,666 @@
+{
+  "tasks": {
+    "lane": {
+      "eligible": 796722,
+      "selected": 12302,
+      "split_counts": {
+        "train": 7073,
+        "test": 2678,
+        "validation": 2551
+      },
+      "locations": [
+        "i-80",
+        "us-101"
+      ]
+    },
+    "turn": {
+      "eligible": 8343,
+      "selected": 7832,
+      "split_counts": {
+        "train": 4887,
+        "test": 1658,
+        "validation": 1287
+      },
+      "locations": [
+        "lankershim",
+        "peachtree"
+      ]
+    },
+    "stop": {
+      "eligible": 912132,
+      "selected": 29265,
+      "split_counts": {
+        "train": 16870,
+        "test": 6330,
+        "validation": 6065
+      },
+      "locations": [
+        "i-80",
+        "lankershim",
+        "peachtree",
+        "us-101"
+      ]
+    },
+    "speed": {
+      "eligible": 1050375,
+      "selected": 28000,
+      "split_counts": {
+        "train": 16000,
+        "validation": 6000,
+        "test": 6000
+      },
+      "locations": [
+        "i-80",
+        "lankershim",
+        "peachtree",
+        "us-101"
+      ]
+    }
+  },
+  "events": [
+    {
+      "location": "i-80",
+      "task": "lane",
+      "left_events": 1571,
+      "right_events": 393,
+      "all_events": 1964
+    },
+    {
+      "location": "us-101",
+      "task": "lane",
+      "left_events": 1060,
+      "right_events": 425,
+      "all_events": 1485
+    },
+    {
+      "location": "lankershim",
+      "task": "turn",
+      "straight_events": 4745,
+      "left_events": 457,
+      "right_events": 417,
+      "all_events": 5619
+    },
+    {
+      "location": "peachtree",
+      "task": "turn",
+      "straight_events": 2317,
+      "left_events": 238,
+      "right_events": 169,
+      "all_events": 2724
+    }
+  ],
+  "natural_class_counts": [
+    {
+      "task": "lane",
+      "location": "i-80",
+      "label": 0.0,
+      "count": 416426
+    },
+    {
+      "task": "lane",
+      "location": "i-80",
+      "label": 1.0,
+      "count": 1487
+    },
+    {
+      "task": "lane",
+      "location": "i-80",
+      "label": 2.0,
+      "count": 375
+    },
+    {
+      "task": "lane",
+      "location": "us-101",
+      "label": 0.0,
+      "count": 376994
+    },
+    {
+      "task": "lane",
+      "location": "us-101",
+      "label": 1.0,
+      "count": 1031
+    },
+    {
+      "task": "lane",
+      "location": "us-101",
+      "label": 2.0,
+      "count": 409
+    },
+    {
+      "task": "stop",
+      "location": "i-80",
+      "label": 0.0,
+      "count": 397789
+    },
+    {
+      "task": "stop",
+      "location": "i-80",
+      "label": 1.0,
+      "count": 8242
+    },
+    {
+      "task": "stop",
+      "location": "lankershim",
+      "label": 0.0,
+      "count": 82551
+    },
+    {
+      "task": "stop",
+      "location": "lankershim",
+      "label": 1.0,
+      "count": 2765
+    },
+    {
+      "task": "stop",
+      "location": "peachtree",
+      "label": 0.0,
+      "count": 43864
+    },
+    {
+      "task": "stop",
+      "location": "peachtree",
+      "label": 1.0,
+      "count": 1568
+    },
+    {
+      "task": "stop",
+      "location": "us-101",
+      "label": 0.0,
+      "count": 372921
+    },
+    {
+      "task": "stop",
+      "location": "us-101",
+      "label": 1.0,
+      "count": 2432
+    },
+    {
+      "task": "turn",
+      "location": "lankershim",
+      "label": 0.0,
+      "count": 4745
+    },
+    {
+      "task": "turn",
+      "location": "lankershim",
+      "label": 1.0,
+      "count": 457
+    },
+    {
+      "task": "turn",
+      "location": "lankershim",
+      "label": 2.0,
+      "count": 417
+    },
+    {
+      "task": "turn",
+      "location": "peachtree",
+      "label": 0.0,
+      "count": 2317
+    },
+    {
+      "task": "turn",
+      "location": "peachtree",
+      "label": 1.0,
+      "count": 238
+    },
+    {
+      "task": "turn",
+      "location": "peachtree",
+      "label": 2.0,
+      "count": 169
+    }
+  ],
+  "selected_class_counts": [
+    {
+      "task": "lane",
+      "split": "test",
+      "location": "i-80",
+      "label": 0.0,
+      "count": 1000
+    },
+    {
+      "task": "lane",
+      "split": "test",
+      "location": "i-80",
+      "label": 1.0,
+      "count": 287
+    },
+    {
+      "task": "lane",
+      "split": "test",
+      "location": "i-80",
+      "label": 2.0,
+      "count": 75
+    },
+    {
+      "task": "lane",
+      "split": "test",
+      "location": "us-101",
+      "label": 0.0,
+      "count": 1000
+    },
+    {
+      "task": "lane",
+      "split": "test",
+      "location": "us-101",
+      "label": 1.0,
+      "count": 216
+    },
+    {
+      "task": "lane",
+      "split": "test",
+      "location": "us-101",
+      "label": 2.0,
+      "count": 100
+    },
+    {
+      "task": "lane",
+      "split": "train",
+      "location": "i-80",
+      "label": 0.0,
+      "count": 2500
+    },
+    {
+      "task": "lane",
+      "split": "train",
+      "location": "i-80",
+      "label": 1.0,
+      "count": 921
+    },
+    {
+      "task": "lane",
+      "split": "train",
+      "location": "i-80",
+      "label": 2.0,
+      "count": 244
+    },
+    {
+      "task": "lane",
+      "split": "train",
+      "location": "us-101",
+      "label": 0.0,
+      "count": 2500
+    },
+    {
+      "task": "lane",
+      "split": "train",
+      "location": "us-101",
+      "label": 1.0,
+      "count": 680
+    },
+    {
+      "task": "lane",
+      "split": "train",
+      "location": "us-101",
+      "label": 2.0,
+      "count": 228
+    },
+    {
+      "task": "lane",
+      "split": "validation",
+      "location": "i-80",
+      "label": 0.0,
+      "count": 1000
+    },
+    {
+      "task": "lane",
+      "split": "validation",
+      "location": "i-80",
+      "label": 1.0,
+      "count": 279
+    },
+    {
+      "task": "lane",
+      "split": "validation",
+      "location": "i-80",
+      "label": 2.0,
+      "count": 56
+    },
+    {
+      "task": "lane",
+      "split": "validation",
+      "location": "us-101",
+      "label": 0.0,
+      "count": 1000
+    },
+    {
+      "task": "lane",
+      "split": "validation",
+      "location": "us-101",
+      "label": 1.0,
+      "count": 135
+    },
+    {
+      "task": "lane",
+      "split": "validation",
+      "location": "us-101",
+      "label": 2.0,
+      "count": 81
+    },
+    {
+      "task": "stop",
+      "split": "test",
+      "location": "i-80",
+      "label": 0.0,
+      "count": 1000
+    },
+    {
+      "task": "stop",
+      "split": "test",
+      "location": "i-80",
+      "label": 1.0,
+      "count": 1000
+    },
+    {
+      "task": "stop",
+      "split": "test",
+      "location": "lankershim",
+      "label": 0.0,
+      "count": 1000
+    },
+    {
+      "task": "stop",
+      "split": "test",
+      "location": "lankershim",
+      "label": 1.0,
+      "count": 556
+    },
+    {
+      "task": "stop",
+      "split": "test",
+      "location": "peachtree",
+      "label": 0.0,
+      "count": 1000
+    },
+    {
+      "task": "stop",
+      "split": "test",
+      "location": "peachtree",
+      "label": 1.0,
+      "count": 283
+    },
+    {
+      "task": "stop",
+      "split": "test",
+      "location": "us-101",
+      "label": 0.0,
+      "count": 1000
+    },
+    {
+      "task": "stop",
+      "split": "test",
+      "location": "us-101",
+      "label": 1.0,
+      "count": 491
+    },
+    {
+      "task": "stop",
+      "split": "train",
+      "location": "i-80",
+      "label": 0.0,
+      "count": 2500
+    },
+    {
+      "task": "stop",
+      "split": "train",
+      "location": "i-80",
+      "label": 1.0,
+      "count": 2500
+    },
+    {
+      "task": "stop",
+      "split": "train",
+      "location": "lankershim",
+      "label": 0.0,
+      "count": 2500
+    },
+    {
+      "task": "stop",
+      "split": "train",
+      "location": "lankershim",
+      "label": 1.0,
+      "count": 1805
+    },
+    {
+      "task": "stop",
+      "split": "train",
+      "location": "peachtree",
+      "label": 0.0,
+      "count": 2500
+    },
+    {
+      "task": "stop",
+      "split": "train",
+      "location": "peachtree",
+      "label": 1.0,
+      "count": 1063
+    },
+    {
+      "task": "stop",
+      "split": "train",
+      "location": "us-101",
+      "label": 0.0,
+      "count": 2500
+    },
+    {
+      "task": "stop",
+      "split": "train",
+      "location": "us-101",
+      "label": 1.0,
+      "count": 1502
+    },
+    {
+      "task": "stop",
+      "split": "validation",
+      "location": "i-80",
+      "label": 0.0,
+      "count": 1000
+    },
+    {
+      "task": "stop",
+      "split": "validation",
+      "location": "i-80",
+      "label": 1.0,
+      "count": 1000
+    },
+    {
+      "task": "stop",
+      "split": "validation",
+      "location": "lankershim",
+      "label": 0.0,
+      "count": 1000
+    },
+    {
+      "task": "stop",
+      "split": "validation",
+      "location": "lankershim",
+      "label": 1.0,
+      "count": 404
+    },
+    {
+      "task": "stop",
+      "split": "validation",
+      "location": "peachtree",
+      "label": 0.0,
+      "count": 1000
+    },
+    {
+      "task": "stop",
+      "split": "validation",
+      "location": "peachtree",
+      "label": 1.0,
+      "count": 222
+    },
+    {
+      "task": "stop",
+      "split": "validation",
+      "location": "us-101",
+      "label": 0.0,
+      "count": 1000
+    },
+    {
+      "task": "stop",
+      "split": "validation",
+      "location": "us-101",
+      "label": 1.0,
+      "count": 439
+    },
+    {
+      "task": "turn",
+      "split": "test",
+      "location": "lankershim",
+      "label": 0.0,
+      "count": 975
+    },
+    {
+      "task": "turn",
+      "split": "test",
+      "location": "lankershim",
+      "label": 1.0,
+      "count": 88
+    },
+    {
+      "task": "turn",
+      "split": "test",
+      "location": "lankershim",
+      "label": 2.0,
+      "count": 77
+    },
+    {
+      "task": "turn",
+      "split": "test",
+      "location": "peachtree",
+      "label": 0.0,
+      "count": 445
+    },
+    {
+      "task": "turn",
+      "split": "test",
+      "location": "peachtree",
+      "label": 1.0,
+      "count": 48
+    },
+    {
+      "task": "turn",
+      "split": "test",
+      "location": "peachtree",
+      "label": 2.0,
+      "count": 25
+    },
+    {
+      "task": "turn",
+      "split": "train",
+      "location": "lankershim",
+      "label": 0.0,
+      "count": 2500
+    },
+    {
+      "task": "turn",
+      "split": "train",
+      "location": "lankershim",
+      "label": 1.0,
+      "count": 300
+    },
+    {
+      "task": "turn",
+      "split": "train",
+      "location": "lankershim",
+      "label": 2.0,
+      "count": 270
+    },
+    {
+      "task": "turn",
+      "split": "train",
+      "location": "peachtree",
+      "label": 0.0,
+      "count": 1545
+    },
+    {
+      "task": "turn",
+      "split": "train",
+      "location": "peachtree",
+      "label": 1.0,
+      "count": 153
+    },
+    {
+      "task": "turn",
+      "split": "train",
+      "location": "peachtree",
+      "label": 2.0,
+      "count": 119
+    },
+    {
+      "task": "turn",
+      "split": "validation",
+      "location": "lankershim",
+      "label": 0.0,
+      "count": 759
+    },
+    {
+      "task": "turn",
+      "split": "validation",
+      "location": "lankershim",
+      "label": 1.0,
+      "count": 69
+    },
+    {
+      "task": "turn",
+      "split": "validation",
+      "location": "lankershim",
+      "label": 2.0,
+      "count": 70
+    },
+    {
+      "task": "turn",
+      "split": "validation",
+      "location": "peachtree",
+      "label": 0.0,
+      "count": 327
+    },
+    {
+      "task": "turn",
+      "split": "validation",
+      "location": "peachtree",
+      "label": 1.0,
+      "count": 37
+    },
+    {
+      "task": "turn",
+      "split": "validation",
+      "location": "peachtree",
+      "label": 2.0,
+      "count": 25
+    }
+  ],
+  "features": [
+    "speed_last_mps",
+    "speed_mean_mps",
+    "speed_std_mps",
+    "speed_change_mps",
+    "acceleration_last_mps2",
+    "acceleration_mean_mps2",
+    "acceleration_min_mps2",
+    "acceleration_max_mps2",
+    "forward_displacement_m",
+    "right_displacement_m",
+    "lateral_range_m",
+    "path_length_m",
+    "heading_change_right_deg",
+    "lateral_velocity_mps",
+    "stopped_fraction",
+    "leader_present_fraction",
+    "leader_gap_last_m",
+    "leader_gap_mean_m",
+    "vehicle_length_m",
+    "vehicle_width_m"
+  ],
+  "scenarios": 7,
+  "history_seconds": 3,
+  "horizon_seconds": 1,
+  "frequencies": [
+    10,
+    5,
+    2
+  ]
+}

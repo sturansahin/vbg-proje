@@ -1,0 +1,128 @@
+{
+  "locations": [
+    {
+      "location": "i-80",
+      "road_type": "highway",
+      "raw_rows": 4566387,
+      "exact_duplicates": 0,
+      "conflicting_rows": 0,
+      "invalid_rows": 0,
+      "clean_rows": 4566387,
+      "recordings": 3,
+      "tracks": 5678,
+      "segments": 5678,
+      "time_gaps": 0,
+      "main_lane_rows": 4411990,
+      "mean_speed_kmh": 21.23090045831332,
+      "median_speed_kmh": 19.663257600000005,
+      "stopped_percent": 6.130820712304936,
+      "missing_gap": 207106,
+      "missing_headway": 397987,
+      "sentinel_headway": 190763,
+      "speed_quantiles": [
+        0.8010144,
+        10.7313984,
+        19.663257600000005,
+        29.0669472,
+        48.66436800000001
+      ],
+      "movement_rows": {}
+    },
+    {
+      "location": "us-101",
+      "road_type": "highway",
+      "raw_rows": 4802933,
+      "exact_duplicates": 704000,
+      "conflicting_rows": 0,
+      "invalid_rows": 0,
+      "clean_rows": 4098933,
+      "recordings": 3,
+      "tracks": 6101,
+      "segments": 6101,
+      "time_gaps": 0,
+      "main_lane_rows": 4028788,
+      "mean_speed_kmh": 33.294609269223194,
+      "median_speed_kmh": 33.47801280000001,
+      "stopped_percent": 2.493258611448394,
+      "missing_gap": 183927,
+      "missing_headway": 260278,
+      "sentinel_headway": 76293,
+      "speed_quantiles": [
+        5.486400000000001,
+        21.945600000000002,
+        33.47801280000001,
+        43.891200000000005,
+        59.00074560000001
+      ],
+      "movement_rows": {}
+    },
+    {
+      "location": "lankershim",
+      "road_type": "urban",
+      "raw_rows": 1607319,
+      "exact_duplicates": 0,
+      "conflicting_rows": 0,
+      "invalid_rows": 0,
+      "clean_rows": 1607319,
+      "recordings": 2,
+      "tracks": 2442,
+      "segments": 2442,
+      "time_gaps": 0,
+      "main_lane_rows": 0,
+      "mean_speed_kmh": 19.638005323376877,
+      "median_speed_kmh": 13.046659200000002,
+      "stopped_percent": 41.2078125126375,
+      "missing_gap": 452091,
+      "missing_headway": 760916,
+      "sentinel_headway": 306595,
+      "speed_quantiles": [
+        0.0,
+        0.0,
+        13.046659200000002,
+        38.393827200000004,
+        56.30143680000001
+      ],
+      "movement_rows": {
+        "1": 1493374,
+        "2": 68083,
+        "3": 45862
+      }
+    },
+    {
+      "location": "peachtree",
+      "road_type": "urban",
+      "raw_rows": 873887,
+      "exact_duplicates": 0,
+      "conflicting_rows": 0,
+      "invalid_rows": 0,
+      "clean_rows": 873887,
+      "recordings": 2,
+      "tracks": 2337,
+      "segments": 2337,
+      "time_gaps": 0,
+      "main_lane_rows": 0,
+      "mean_speed_kmh": 16.718427988024995,
+      "median_speed_kmh": 12.4321824,
+      "stopped_percent": 39.820251359729575,
+      "missing_gap": 377299,
+      "missing_headway": 459609,
+      "sentinel_headway": 80183,
+      "speed_quantiles": [
+        0.0,
+        0.07680960000000002,
+        12.4321824,
+        31.919875200000003,
+        46.11867840000001
+      ],
+      "movement_rows": {
+        "1": 814503,
+        "2": 40464,
+        "3": 18920
+      }
+    }
+  ],
+  "raw_rows": 11850526,
+  "clean_rows": 11146526,
+  "tracks": 16558,
+  "segments": 16558
+}

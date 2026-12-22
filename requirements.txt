@@ -5,3 +5,4 @@ seaborn==0.13.2
 scikit-learn==1.10.0
 jupyterlab==4.7.0
 ipykernel==7.4.0
+pyarrow==27.0.0

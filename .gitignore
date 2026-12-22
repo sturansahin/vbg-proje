@@ -9,3 +9,15 @@ data/raw/export.csv
 data/raw/i80_ham.csv
 data/processed/i80_temiz.csv
 *.tmp
+
+# Tam veri, uretilen model ve simülasyon ortamlari
+.venv-carla/
+.sim-runtime/
+data/original_data/
+data/cache/
+data/processed/full/
+models/
+*.parquet
+simulator/
+
+logs/

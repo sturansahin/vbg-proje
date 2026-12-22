@@ -1,0 +1,107 @@
+{
+  "map": "Town03_Opt",
+  "red_stop": {
+    "decision": {
+      "action": "DUR",
+      "reason": "Kırmızı veya sarı trafik sinyali yaklaşımda etkin.",
+      "target_speed_mps": 0.0,
+      "target_speed_kmh": 0.0,
+      "rules": [
+        {
+          "name": "Trafik sinyali",
+          "active": true,
+          "detail": "Red · 0.0 m"
+        },
+        {
+          "name": "Takip mesafesi",
+          "active": false,
+          "detail": "Önde araç yok"
+        },
+        {
+          "name": "Şerit değiştirme riski",
+          "active": false,
+          "detail": "Ego şeridine doğru tahmin: %0.0"
+        },
+        {
+          "name": "Durma tahmini",
+          "active": false,
+          "detail": "Durma olasılığı: %0.0"
+        },
+        {
+          "name": "Hava koşulu",
+          "active": true,
+          "detail": "Test hız katsayısı: 0.75"
+        }
+      ]
+    },
+    "telemetry": {
+      "ego_speed_kmh": 0.0,
+      "target_speed_kmh": null,
+      "gap_m": null,
+      "signal": "Red",
+      "history": 0,
+      "actual_label": null,
+      "location": "Town03_Opt",
+      "actuators": {
+        "throttle": 0.0,
+        "brake": 1.0,
+        "steer": -0.0012440196005627513
+      }
+    },
+    "prediction": null,
+    "camera": true
+  },
+  "green_move": {
+    "decision": {
+      "action": "TEMKİNLİ İLERLE",
+      "reason": "Seçilen hava koşulu için test hız katsayısı uygulandı.",
+      "target_speed_mps": 6.25,
+      "target_speed_kmh": 22.5,
+      "rules": [
+        {
+          "name": "Trafik sinyali",
+          "active": false,
+          "detail": "Green · 0.0 m"
+        },
+        {
+          "name": "Takip mesafesi",
+          "active": false,
+          "detail": "Önde araç yok"
+        },
+        {
+          "name": "Şerit değiştirme riski",
+          "active": false,
+          "detail": "Ego şeridine doğru tahmin: %0.0"
+        },
+        {
+          "name": "Durma tahmini",
+          "active": false,
+          "detail": "Durma olasılığı: %0.0"
+        },
+        {
+          "name": "Hava koşulu",
+          "active": true,
+          "detail": "Test hız katsayısı: 0.75"
+        }
+      ]
+    },
+    "telemetry": {
+      "ego_speed_kmh": 8.75,
+      "target_speed_kmh": null,
+      "gap_m": null,
+      "signal": "Green",
+      "history": 0,
+      "actual_label": null,
+      "location": "Town03_Opt",
+      "actuators": {
+        "throttle": 0.8500000238418579,
+        "brake": 0.0,
+        "steer": 0.0033639674074947834
+      }
+    },
+    "prediction": null,
+    "camera": true
+  },
+  "rain_verified": true,
+  "camera_jpeg_verified": true
+}

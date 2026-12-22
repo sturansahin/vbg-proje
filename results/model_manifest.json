@@ -1,0 +1,151 @@
+{
+  "feature_names": [
+    "speed_last_mps",
+    "speed_mean_mps",
+    "speed_std_mps",
+    "speed_change_mps",
+    "acceleration_last_mps2",
+    "acceleration_mean_mps2",
+    "acceleration_min_mps2",
+    "acceleration_max_mps2",
+    "forward_displacement_m",
+    "right_displacement_m",
+    "lateral_range_m",
+    "path_length_m",
+    "heading_change_right_deg",
+    "lateral_velocity_mps",
+    "stopped_fraction",
+    "leader_present_fraction",
+    "leader_gap_last_m",
+    "leader_gap_mean_m",
+    "vehicle_length_m",
+    "vehicle_width_m"
+  ],
+  "frequency_hz": [
+    10,
+    5,
+    2
+  ],
+  "history_seconds": 3,
+  "horizon_seconds": 1,
+  "tasks": {
+    "lane": {
+      "label_names": {
+        "0": "Şeridi koru",
+        "1": "Sola şerit değiştir",
+        "2": "Sağa şerit değiştir"
+      },
+      "frequencies": {
+        "10": {
+          "models": {
+            "knn": "lane_10_knn.joblib",
+            "tree": "lane_10_tree.joblib",
+            "knn_select": "lane_10_knn_select.joblib",
+            "knn_pca": "lane_10_knn_pca.joblib"
+          },
+          "best": "knn"
+        },
+        "5": {
+          "models": {
+            "knn": "lane_5_knn.joblib",
+            "tree": "lane_5_tree.joblib"
+          },
+          "best": "knn"
+        },
+        "2": {
+          "models": {
+            "knn": "lane_2_knn.joblib",
+            "tree": "lane_2_tree.joblib"
+          },
+          "best": "knn"
+        }
+      }
+    },
+    "turn": {
+      "label_names": {
+        "0": "Düz ilerle",
+        "1": "Sola dön",
+        "2": "Sağa dön"
+      },
+      "frequencies": {
+        "10": {
+          "models": {
+            "knn": "turn_10_knn.joblib",
+            "tree": "turn_10_tree.joblib",
+            "knn_select": "turn_10_knn_select.joblib",
+            "knn_pca": "turn_10_knn_pca.joblib"
+          },
+          "best": "knn"
+        },
+        "5": {
+          "models": {
+            "knn": "turn_5_knn.joblib",
+            "tree": "turn_5_tree.joblib"
+          },
+          "best": "knn"
+        },
+        "2": {
+          "models": {
+            "knn": "turn_2_knn.joblib",
+            "tree": "turn_2_tree.joblib"
+          },
+          "best": "knn"
+        }
+      }
+    },
+    "stop": {
+      "label_names": {
+        "0": "Hareketi sürdür",
+        "1": "Durma bekleniyor"
+      },
+      "frequencies": {
+        "10": {
+          "models": {
+            "knn": "stop_10_knn.joblib",
+            "tree": "stop_10_tree.joblib",
+            "knn_select": "stop_10_knn_select.joblib",
+            "knn_pca": "stop_10_knn_pca.joblib"
+          },
+          "best": "tree"
+        },
+        "5": {
+          "models": {
+            "knn": "stop_5_knn.joblib",
+            "tree": "stop_5_tree.joblib"
+          },
+          "best": "tree"
+        },
+        "2": {
+          "models": {
+            "knn": "stop_2_knn.joblib",
+            "tree": "stop_2_tree.joblib"
+          },
+          "best": "tree"
+        }
+      }
+    },
+    "speed": {
+      "label_names": {},
+      "frequencies": {
+        "10": {
+          "models": {
+            "linear": "speed_10_linear.joblib"
+          },
+          "best": "linear"
+        },
+        "5": {
+          "models": {
+            "linear": "speed_5_linear.joblib"
+          },
+          "best": "linear"
+        },
+        "2": {
+          "models": {
+            "linear": "speed_2_linear.joblib"
+          },
+          "best": "linear"
+        }
+      }
+    }
+  }
+}
